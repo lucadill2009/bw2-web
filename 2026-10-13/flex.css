@@ -1,0 +1,18 @@
+.container{
+  background-color: #955FA5;
+  display: flex;
+  height: 120px;
+  flex-wrap: wrap;
+  align-content: space-evenly
+ 
+}
+.container div{
+  background-color: #FFC000;
+  margin: 3px;
+  padding:3px;
+  width: 700px;
+}
+.container .luca{
+  background-color:#ca9053;
+
+}

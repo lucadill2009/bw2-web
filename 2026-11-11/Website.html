@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ferrari - The World of Speed</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: white;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #111;
+            padding: 15px 8%;
+            border-bottom: 3px solid #dc0000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* FERRARI FAN LOGO */
+        .logo {
+            background-color: #ffcc00;
+            color: #111;
+            border: 3px solid white;
+            padding: 10px 18px;
+            font-size: 23px;
+            font-weight: bold;
+            font-style: italic;
+            letter-spacing: 2px;
+            transform: skew(-8deg);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #dc0000;
+        }
+
+        .language-toggle {
+            border: 1px solid #ffcc00;
+            border-radius: 5px;
+            padding: 9px 12px;
+            background: transparent;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .language-toggle:hover,
+        .language-toggle:focus-visible {
+            background: #ffcc00;
+            color: #111;
+        }
+
+        /* HOME */
+        .hero {
+            min-height: 550px;
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.8)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/1989_Ferrari_F40_Paul_Pietsch_Classic_2025_DSC_9006.jpg")
+                center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            color: #ff2020;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            background-color: #dc0000;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .button:hover {
+            background-color: #a00000;
+        }
+
+        /* GENERAL SECTIONS */
+        .section {
+            padding: 70px 10%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #ff2020;
+            font-size: 35px;
+            margin-bottom: 25px;
+        }
+
+        .section p {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* CARS */
+        .car-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .car-search {
+            max-width: 520px;
+            margin: 0 auto 12px;
+            text-align: left;
+        }
+
+        .car-search label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .car-search input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #777;
+            border-radius: 6px;
+            background: #222;
+            color: white;
+            font: inherit;
+        }
+
+        .car-search input:focus-visible {
+            outline: 2px solid #ffcc00;
+            outline-offset: 2px;
+        }
+
+        .search-status {
+            min-height: 1.5em;
+            margin-top: 10px !important;
+            color: #bbb;
+            font-size: 15px !important;
+        }
+
+        .car-card {
+            background-color: #222;
+            border: 1px solid #dc0000;
+            border-radius: 10px;
+            width: 300px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .car-card[hidden] {
+            display: none;
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .car-card h3 {
+            color: #ff2020;
+            font-size: 24px;
+            margin: 18px;
+        }
+
+        .car-card p {
+            padding: 0 18px 25px;
+            font-size: 16px;
+        }
+
+        /* FORMULA 1 */
+        .formula1 {
+            background-color: #1b1b1b;
+        }
+
+        .f1-image {
+            width: 100%;
+            max-width: 700px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #080808;
+            border-top: 3px solid #dc0000;
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .language-toggle {
+                margin-top: 4px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND LOGO -->
+    <header>
+        <nav>
+            <div class="logo">FERRARI</div>
+
+            <ul>
+                <li><a href="#home" data-i18n="navHome">Home</a></li>
+                <li><a href="#history" data-i18n="navHistory">History</a></li>
+                <li><a href="#cars" data-i18n="navCars">Cars</a></li>
+                <li><a href="#formula1" data-i18n="navFormula1">Formula 1</a></li>
+                <li><a href="#about" data-i18n="navAbout">About Me</a></li>
+                <li><a href="#privacy" data-i18n="navPrivacy">Privacy</a></li>
+            </ul>
+            <button class="language-toggle" id="languageToggle" type="button"
+                    aria-label="Change page language">Deutsch</button>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div>
+            <h1 data-i18n="heroTitle">WELCOME TO FERRARI</h1>
+
+            <p data-i18n="heroDescription">
+                Ferrari is one of the most famous sports car brands
+                in the world. Ferrari stands for speed, luxury and power.
+                Its story began in Italy and grew through a deep connection
+                to motorsport. Every model combines bold design with careful
+                engineering, creating an experience that is exciting on the
+                road and unforgettable on the track.
+            </p>
+
+            <a href="#history" class="button" data-i18n="heroButton">Discover Ferrari</a>
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="section">
+        <h2 data-i18n="historyTitle">The History of Ferrari</h2>
+
+        <p data-i18n="historyDescription">
+            Ferrari was founded in 1939 by Enzo Ferrari.
+            The company is from Italy.
+            The first Ferrari road car was built in 1947.
+            Today, Ferrari is famous all over the world.
+            Its early years were shaped by racing, where every competition
+            helped the team learn and improve. Over time, Ferrari became
+            known for its craftsmanship, distinctive cars and the famous
+            Prancing Horse emblem. The brand continues to connect its
+            historic roots with new ideas and modern technology.
+        </p>
+    </section>
+
+    <!-- FERRARI CARS -->
+    <section id="cars" class="section">
+        <h2 data-i18n="carsTitle">Famous Ferrari Cars</h2>
+
+        <div class="car-search">
+            <label for="carSearch" data-i18n="searchLabel">Search the car collection</label>
+            <input id="carSearch" type="search" autocomplete="off"
+                   placeholder="Search by model or keyword"
+                   aria-label="Search Ferrari cars">
+            <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="car-container">
+
+            <!-- FERRARI F40 -->
+            <div class="car-card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/1990_Ferrari_F40_front.jpg"
+                    alt="Ferrari F40">
+
+                <h3>Ferrari F40</h3>
+
+                <p data-i18n="f40Description">
+                    The Ferrari F40 is a legendary supercar.
+                    It was built in the 1980s.
+                    It is famous for its design and speed.
+                    Its lightweight body, wide shape and large rear wing
+                    make it one of the most recognizable cars ever made.
+                    Even today, many fans admire the F40 for its direct,
+                    focused driving experience.
+                </p>
+            </div>
+
+            <!-- FERRARI 488 -->
+            <div class="car-card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Ferrari_488_GTB_(2018)_(52570602228).jpg"
+                    alt="Ferrari 488 GTB">
+
+                <h3>Ferrari 488 GTB</h3>
+
+                <p data-i18n="488Description">
+                    The Ferrari 488 GTB is a modern sports car.
+                    It has a powerful V8 engine.
+                    It is fast and beautiful.
+                    Its aerodynamic design helps it feel confident at high
+                    speeds, while its responsive handling makes every drive
+                    feel engaging. The 488 GTB brings together performance,
+                    comfort and elegant Italian styling.
+                </p>
+            </div>
+
+            <!-- FERRARI SF90 -->
+            <div class="car-card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/2021_Ferrari_SF90.jpg"
+                    alt="Ferrari SF90">
+
+                <h3>Ferrari SF90</h3>
+
+                <p data-i18n="sf90Description">
+                    The Ferrari SF90 is a hybrid supercar.
+                    It combines a petrol engine with electric motors.
+                    It has a lot of power.
+                    The electric motors support quick acceleration and show
+                    how new technology can enhance a sports car. The SF90
+                    keeps Ferrari's exciting character while exploring a
+                    more modern approach to performance.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FORMULA 1 -->
+    <section id="formula1" class="section formula1">
+        <h2 data-i18n="formulaTitle">Ferrari in Formula 1</h2>
+
+        <p data-i18n="formulaDescription">
+            Ferrari is one of the most famous teams in Formula 1.
+            The team is called Scuderia Ferrari.
+            Ferrari has won many races and championships.
+            The cars are famous for their red colour.
+            Formula 1 is an important part of Ferrari's identity. Drivers,
+            engineers and mechanics work together to prepare for every race.
+            Each weekend brings new challenges, and every detail—from the
+            car's setup to the team's strategy—can make a difference.
+        </p>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="section">
+        <h2 data-i18n="aboutTitle">Why I Like Ferrari</h2>
+
+        <p data-i18n="aboutDescription">
+            I like Ferrari because the cars look amazing.
+            They are fast, powerful and luxurious.
+            My favourite Ferrari is the Ferrari F40.
+            I think Ferrari is a fantastic car brand.
+            I created this page to share some of the cars and racing stories
+            that make the brand special. Ferrari inspires fans with its
+            passion, rich history and commitment to building memorable cars.
+            There is always something new to discover, from classic models
+            to the latest supercars.
+        </p>
+    </section>
+
+    <!-- PRIVACY -->
+    <section id="privacy" class="section formula1">
+        <h2 data-i18n="privacyTitle">Privacy Notice</h2>
+        <p data-i18n="privacyDescription">
+            This fan page does not use analytics, accounts, or contact forms.
+            The car search works in your browser and does not send search terms
+            to a server. Images are loaded from Wikimedia; when they load,
+            Wikimedia may receive technical information such as your IP address.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p data-i18n="footerText">© 2026 Ferrari Fan Website | Created by a Ferrari Fan</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                pageTitle: "Ferrari - The World of Speed",
+                navHome: "Home",
+                navHistory: "History",
+                navCars: "Cars",
+                navFormula1: "Formula 1",
+                navAbout: "About Me",
+                navPrivacy: "Privacy",
+                languageButton: "Deutsch",
+                languageLabel: "Change page language",
+                heroTitle: "WELCOME TO FERRARI",
+                heroDescription: "Ferrari is one of the most famous sports car brands in the world. Ferrari stands for speed, luxury and power. Its story began in Italy and grew through a deep connection to motorsport. Every model combines bold design with careful engineering, creating an experience that is exciting on the road and unforgettable on the track.",
+                heroButton: "Discover Ferrari",
+                historyTitle: "The History of Ferrari",
+                historyDescription: "Ferrari was founded in 1939 by Enzo Ferrari. The company is from Italy. The first Ferrari road car was built in 1947. Today, Ferrari is famous all over the world. Its early years were shaped by racing, where every competition helped the team learn and improve. Over time, Ferrari became known for its craftsmanship, distinctive cars and the famous Prancing Horse emblem. The brand continues to connect its historic roots with new ideas and modern technology.",
+                carsTitle: "Famous Ferrari Cars",
+                searchLabel: "Search the car collection",
+                searchPlaceholder: "Search by model or keyword",
+                searchAriaLabel: "Search Ferrari cars",
+                searchCount: count => `${count} ${count === 1 ? "model" : "models"} found`,
+                searchEmpty: "No cars match your search.",
+                f40Description: "The Ferrari F40 is a legendary supercar. It was built in the 1980s. It is famous for its design and speed. Its lightweight body, wide shape and large rear wing make it one of the most recognizable cars ever made. Even today, many fans admire the F40 for its direct, focused driving experience.",
+                "488Description": "The Ferrari 488 GTB is a modern sports car. It has a powerful V8 engine. It is fast and beautiful. Its aerodynamic design helps it feel confident at high speeds, while its responsive handling makes every drive feel engaging. The 488 GTB brings together performance, comfort and elegant Italian styling.",
+                sf90Description: "The Ferrari SF90 is a hybrid supercar. It combines a petrol engine with electric motors. It has a lot of power. The electric motors support quick acceleration and show how new technology can enhance a sports car. The SF90 keeps Ferrari's exciting character while exploring a more modern approach to performance.",
+                formulaTitle: "Ferrari in Formula 1",
+                formulaDescription: "Ferrari is one of the most famous teams in Formula 1. The team is called Scuderia Ferrari. Ferrari has won many races and championships. The cars are famous for their red colour. Formula 1 is an important part of Ferrari's identity. Drivers, engineers and mechanics work together to prepare for every race. Each weekend brings new challenges, and every detail—from the car's setup to the team's strategy—can make a difference.",
+                aboutTitle: "Why I Like Ferrari",
+                aboutDescription: "I like Ferrari because the cars look amazing. They are fast, powerful and luxurious. My favourite Ferrari is the Ferrari F40. I think Ferrari is a fantastic car brand. I created this page to share some of the cars and racing stories that make the brand special. Ferrari inspires fans with its passion, rich history and commitment to building memorable cars. There is always something new to discover, from classic models to the latest supercars.",
+                privacyTitle: "Privacy Notice",
+                privacyDescription: "This fan page does not use analytics, accounts, or contact forms. The car search works in your browser and does not send search terms to a server. Images are loaded from Wikimedia; when they load, Wikimedia may receive technical information such as your IP address.",
+                footerText: "© 2026 Ferrari Fan Website | Created by a Ferrari Fan"
+            },
+            de: {
+                pageTitle: "Ferrari – Die Welt der Geschwindigkeit",
+                navHome: "Startseite",
+                navHistory: "Geschichte",
+                navCars: "Autos",
+                navFormula1: "Formel 1",
+                navAbout: "Über mich",
+                navPrivacy: "Datenschutz",
+                languageButton: "English",
+                languageLabel: "Sprache ändern",
+                heroTitle: "WILLKOMMEN BEI FERRARI",
+                heroDescription: "Ferrari ist eine der bekanntesten Sportwagenmarken der Welt. Ferrari steht für Geschwindigkeit, Luxus und Kraft. Die Geschichte begann in Italien und ist eng mit dem Motorsport verbunden. Jedes Modell vereint markantes Design mit sorgfältiger Ingenieurskunst – für ein aufregendes Fahrerlebnis auf der Straße und unvergessliche Momente auf der Rennstrecke.",
+                heroButton: "Ferrari entdecken",
+                historyTitle: "Die Geschichte von Ferrari",
+                historyDescription: "Ferrari wurde 1939 von Enzo Ferrari gegründet. Das Unternehmen stammt aus Italien. Der erste Ferrari-Straßenwagen wurde 1947 gebaut. Heute ist Ferrari auf der ganzen Welt bekannt. Die frühen Jahre waren vom Rennsport geprägt: Jeder Wettbewerb half dem Team, dazuzulernen und besser zu werden. Im Laufe der Zeit wurde Ferrari für seine Handwerkskunst, seine unverwechselbaren Autos und das berühmte Cavallino Rampante bekannt. Die Marke verbindet ihre Geschichte weiterhin mit neuen Ideen und moderner Technik.",
+                carsTitle: "Berühmte Ferrari-Modelle",
+                searchLabel: "Ferrari-Modelle durchsuchen",
+                searchPlaceholder: "Nach Modell oder Stichwort suchen",
+                searchAriaLabel: "Ferrari-Autos suchen",
+                searchCount: count => `${count} ${count === 1 ? "Modell gefunden" : "Modelle gefunden"}`,
+                searchEmpty: "Keine Autos für diese Suche gefunden.",
+                f40Description: "Der Ferrari F40 ist ein legendärer Supersportwagen. Er wurde in den 1980er-Jahren gebaut und ist für sein Design und seine Geschwindigkeit bekannt. Seine leichte Karosserie, die breite Form und der große Heckflügel machen ihn zu einem der bekanntesten Autos überhaupt. Bis heute bewundern viele Fans das direkte, kompromisslose Fahrgefühl des F40.",
+                "488Description": "Der Ferrari 488 GTB ist ein moderner Sportwagen mit einem leistungsstarken V8-Motor. Er ist schnell und elegant. Sein aerodynamisches Design sorgt bei hohem Tempo für ein sicheres Fahrgefühl, während das direkte Handling jede Fahrt spannend macht. Der 488 GTB verbindet Leistung, Komfort und italienischen Stil.",
+                sf90Description: "Der Ferrari SF90 ist ein Hybrid-Supersportwagen. Er kombiniert einen Benzinmotor mit Elektromotoren und bietet viel Leistung. Die Elektromotoren unterstützen die schnelle Beschleunigung und zeigen, wie neue Technik einen Sportwagen verbessern kann. Der SF90 bewahrt Ferraris aufregenden Charakter und setzt zugleich auf eine moderne Art von Leistung.",
+                formulaTitle: "Ferrari in der Formel 1",
+                formulaDescription: "Ferrari ist eines der bekanntesten Teams der Formel 1. Das Team heißt Scuderia Ferrari und hat viele Rennen und Meisterschaften gewonnen. Die roten Autos sind weltberühmt. Die Formel 1 ist ein wichtiger Teil von Ferraris Identität. Fahrer, Ingenieure und Mechaniker arbeiten gemeinsam an der Vorbereitung jedes Rennens. Jedes Wochenende bringt neue Herausforderungen, und jedes Detail – vom Setup des Autos bis zur Teamstrategie – kann entscheidend sein.",
+                aboutTitle: "Warum ich Ferrari mag",
+                aboutDescription: "Ich mag Ferrari, weil die Autos großartig aussehen. Sie sind schnell, kraftvoll und luxuriös. Mein Lieblings-Ferrari ist der F40. Ich finde Ferrari eine fantastische Automarke. Mit dieser Seite möchte ich einige Autos und Renngeschichten vorstellen, die die Marke besonders machen. Ferrari begeistert Fans mit Leidenschaft, einer reichen Geschichte und dem Anspruch, unvergessliche Autos zu bauen. Von Klassikern bis zu den neuesten Supersportwagen gibt es immer etwas Neues zu entdecken.",
+                privacyTitle: "Datenschutzhinweis",
+                privacyDescription: "Diese Fan-Seite verwendet keine Analyse-Dienste, Benutzerkonten oder Kontaktformulare. Die Autosuche läuft lokal in deinem Browser; Suchbegriffe werden nicht an einen Server gesendet. Die Bilder werden von Wikimedia geladen. Dabei kann Wikimedia technische Informationen wie deine IP-Adresse erhalten.",
+                footerText: "© 2026 Ferrari-Fanseite | Erstellt von einem Ferrari-Fan"
+            }
+        };
+
+        const languageToggle = document.getElementById("languageToggle");
+        const carSearch = document.getElementById("carSearch");
+        const searchStatus = document.getElementById("searchStatus");
+        const carCards = Array.from(document.querySelectorAll(".car-card"));
+        let currentLanguage = "en";
+
+        function updateCarSearch() {
+            const query = carSearch.value.trim().toLocaleLowerCase(currentLanguage);
+            let visibleCount = 0;
+
+            carCards.forEach(card => {
+                const matches = card.textContent.toLocaleLowerCase(currentLanguage).includes(query);
+                card.hidden = !matches;
+                if (matches) visibleCount += 1;
+            });
+
+            const copy = translations[currentLanguage];
+            searchStatus.textContent = visibleCount
+                ? copy.searchCount(visibleCount)
+                : copy.searchEmpty;
+        }
+
+        function setLanguage(language) {
+            currentLanguage = language;
+            const copy = translations[language];
+            document.documentElement.lang = language;
+            document.title = copy.pageTitle;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                element.textContent = copy[element.dataset.i18n];
+            });
+
+            languageToggle.textContent = copy.languageButton;
+            languageToggle.setAttribute("aria-label", copy.languageLabel);
+            carSearch.placeholder = copy.searchPlaceholder;
+            carSearch.setAttribute("aria-label", copy.searchAriaLabel);
+            updateCarSearch();
+        }
+
+        languageToggle.addEventListener("click", () => {
+            setLanguage(currentLanguage === "en" ? "de" : "en");
+        });
+        carSearch.addEventListener("input", updateCarSearch);
+        setLanguage("en");
+    </script>
+
+</body>
+</html>

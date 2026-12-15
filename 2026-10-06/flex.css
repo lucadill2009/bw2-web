@@ -1,0 +1,12 @@
+.container{
+  background-color: #955FA5;
+  display: flex;
+  height: 120px;
+  aligen-item:flex-center;
+  
+}
+.container div{
+  background-color: #FFC000;
+  margin: 3px;
+  padding:3px;
+}

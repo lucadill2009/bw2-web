@@ -1,0 +1,12 @@
+div {
+  background:#Ffff00;
+  border: 10px solid #0000ff;
+  width: 150px;
+  height: 100px;
+  margin: 25px;
+  padding: 20px;
+}
+p{
+  background: #FFffFF;
+  border: 5px solid #000000;
+}
